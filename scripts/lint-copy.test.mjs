@@ -34,10 +34,6 @@ describe('copy linter', () => {
     expect(lintText('a.md', '![Home page](docs/shot.png)')).toEqual([]);
   });
 
-  it('does not treat markdown image syntax as an exclamation mark', () => {
-    expect(lintText('a.md', '![Home page](docs/shot.png)')).toEqual([]);
-  });
-
   it('lints markdown prose but not code', () => {
     expect(lintText('a.md', 'Run `if (!x)` here.\n\n```js\nalert("hi!")\n```\nA seamless flow.'))
       .toEqual([{ line: 6, message: 'banned phrase "seamless"' }]);
