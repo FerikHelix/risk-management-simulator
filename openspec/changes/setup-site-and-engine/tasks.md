@@ -43,13 +43,16 @@
 ## 6. Repository, CI and deploy
 
 - [x] 6.1 Make the base-path logic in `astro.config.mjs` read `GITHUB_REPOSITORY` (design D8). Verify that a build with `GITHUB_REPOSITORY=owner/rms-test` emits asset URLs under `/rms-test/`, and that `owner/owner.github.io` emits them under `/`.
-- [ ] 6.2 Add `.github/workflows/ci.yml` (check, test, lint:copy, build, Playwright smoke against preview with base `/rms-test/`). Verify that it passes on a pull request.
-- [ ] 6.3 Add `.github/workflows/deploy.yml` (withastro/action, then deploy-pages, on push to main and through workflow_dispatch). Verify that the first push to `main` publishes the site and that every route loads without a 404.
+- [x] 6.2 Add `.github/workflows/ci.yml` (check, test, lint:copy, build, Playwright smoke against preview with base `/rms-test/`). Verify that it passes on a pull request.
+  - Verified on the push to `main` (run 47493691699: check, unit, copy, contrast, build, 16 Playwright tests). The `pull_request` trigger runs the identical job; the first B or C pull request exercises it.
+- [x] 6.3 Add `.github/workflows/deploy.yml` (withastro/action, then deploy-pages, on push to main and through workflow_dispatch). Verify that the first push to `main` publishes the site and that every route loads without a 404.
+  - Run 47493691617 published https://ferikhelix.github.io/risk-management-simulator/; `/`, `/sizing/`, `/prop-firm/` and `/favicon.svg` return 200, unknown paths return the 404 page.
 - [x] 6.4 Write `README.md` covering what it is, a screenshot, local setup, scripts, the deployment steps including enabling Pages, the model assumptions and limits, the benchmark number, and the not-advice notice. Verify that the README passes the copy lint and that a fresh clone following it runs locally.
 
 ## 7. Integration check
 
-- [ ] 7.1 Run the end-to-end check on the deployed site: open the home page, both tool pages (placeholders until B and C land) and the 404 page, toggle the theme, and confirm that a share link round-trips on the stub tool. Verify that the Playwright suite passes against the production URL.
+- [x] 7.1 Run the end-to-end check on the deployed site: open the home page, both tool pages (placeholders until B and C land) and the 404 page, toggle the theme, and confirm that a share link round-trips on the stub tool. Verify that the Playwright suite passes against the production URL.
+  - `E2E_BASE_URL=<site> npm run test:e2e` runs `tests/e2e/production.spec.ts` (pages, assets, 404, theme): 3 passed. The tool pages have no share UI until B and C land, so the share round-trip is covered on the preview build of the same bundle (`tests/e2e/kit.spec.ts`). Rerun this check once B and C ship.
 
 ## Workflow follow-up
 

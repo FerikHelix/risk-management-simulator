@@ -8,6 +8,8 @@ const remote = process.env.E2E_BASE_URL;
 
 export default defineConfig({
   testDir: 'tests/e2e',
+  // Against a deployed site only the production checks apply; the harness pages are not deployed.
+  testMatch: remote ? 'production.spec.ts' : '**/*.spec.ts',
   timeout: 60_000,
   fullyParallel: true,
   reporter: process.env.CI ? 'github' : 'list',
