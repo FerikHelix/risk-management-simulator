@@ -15,3 +15,8 @@ export function getRuleset(id: string): RuleSet<any, any> {
 export function rulesetIds(): string[] {
   return Object.keys(registry);
 }
+
+/** For tests only: rulesets used in the app must be listed above so workers can find them. */
+export function registerRuleset(rs: RuleSet<any, any>): void {
+  registry[rs.id] = rs;
+}

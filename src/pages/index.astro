@@ -1,4 +1,101 @@
 ---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL;
 ---
-<html lang="en"><head><meta charset="utf-8" /><title>Risk management simulator</title></head>
-<body><h1>Risk management simulator</h1></body></html>
+<Base
+  title="Risk management simulator for traders"
+  description="Monte Carlo simulator for position sizing and prop firm risk. Compare sizing methods on the same simulated trades and find the risk per trade with the best expected payout."
+  current="home"
+>
+  <header class="intro">
+    <h1>Risk management simulator</h1>
+    <p class="lede">
+      Run thousands of possible futures for a trading account with the risk settings you are considering. Then
+      compare the choices by their spread of outcomes, not by a single projection.
+    </p>
+  </header>
+
+  <section class="tools" aria-label="Tools">
+    <article class="panel">
+      <h2>Sizing comparison</h2>
+      <p>
+        Runs fixed lot, fixed cash, percent of balance, percent of drawdown room and step-down sizing on the same
+        simulated trades. Ranks them by median growth among those that stay within a drawdown limit you set.
+      </p>
+      <p>Use it to decide how to size positions on your own account.</p>
+      <a class="go" href={`${base}sizing/`}>Open the sizing comparison</a>
+    </article>
+    <article class="panel">
+      <h2>Prop firm</h2>
+      <p>
+        Simulates the evaluation and the funded account after it, including fees, retries, payout splits and each
+        drawdown style. Finds the evaluation risk and funded risk with the highest expected payout after fees.
+      </p>
+      <p>Use it before buying an evaluation, and again before trading the funded account.</p>
+      <a class="go" href={`${base}prop-firm/`}>Open the prop firm tool</a>
+    </article>
+  </section>
+
+  <section class="inputs">
+    <h2>What you enter</h2>
+    <p>
+      Your risk settings, plus three facts about your trading: how often you win, how large a typical win is
+      compared with your stop, and your usual stop distance. Every field starts with a working default, so you can
+      run first and adjust after.
+    </p>
+  </section>
+
+  <section id="method" class="method">
+    <h2>How the simulation works</h2>
+    <ol>
+      <li>
+        <strong>Paths.</strong> Each path is one possible sequence of trades. A trade wins, loses or breaks even at the
+        rates you set. Its stop distance is drawn evenly from your range. A run is usually 5,000 paths.
+      </li>
+      <li>
+        <strong>Sizing.</strong> Your sizing rule turns a risk amount into lots, rounded down to the lot step. If the
+        result is below the minimum lot, the trade uses the minimum lot or is skipped, as you choose. Either way the
+        results report how often it happened.
+      </li>
+      <li>
+        <strong>Costs.</strong> Commission, spread and slippage come off every trade, scaled by lot size.
+      </li>
+      <li>
+        <strong>Same trades for every option.</strong> When two settings are compared, path 1 has the same wins,
+        losses and stop distances under both. Differences in the results come from the settings, not from luck.
+      </li>
+      <li>
+        <strong>Reproducible.</strong> The same inputs and seed always give the same results. A share link includes
+        the seed, so whoever opens it can rerun your exact simulation.
+      </li>
+    </ol>
+
+    <h3>What the model leaves out</h3>
+    <ul>
+      <li>Every win is the same multiple of the risk. Real wins vary, so real results spread wider than these.</li>
+      <li>One trade is open at a time.</li>
+      <li>
+        The win rate stays fixed for the whole run. Losing streaks happen only by chance, not because conditions
+        change.
+      </li>
+      <li>There are no price gaps, no stop slippage beyond the cost you enter, and no news events.</li>
+    </ul>
+    <p>
+      Use the results to compare choices under your assumptions. If the assumptions are wrong, so are the results.
+      The stress test option reruns everything at a win rate 5 points lower and 5 points higher, which shows how
+      much a conclusion depends on the edge being right.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .intro { margin-bottom: var(--sp-5); }
+  .lede { font-size: var(--fs-2); color: var(--text-2); max-width: 62ch; }
+  .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--sp-4); margin-bottom: var(--sp-6); }
+  .tools article { display: flex; flex-direction: column; }
+  .tools article p:last-of-type { flex: 1; }
+  .go { font-weight: 600; }
+  .inputs, .method { margin-bottom: var(--sp-6); max-width: 75ch; }
+  ol, ul { padding-left: 1.25rem; display: grid; gap: var(--sp-2); margin: 0 0 var(--sp-4); }
+  .method h3 { margin-top: var(--sp-5); }
+</style>

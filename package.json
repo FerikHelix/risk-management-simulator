@@ -15,7 +15,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "lint:copy": "node scripts/lint-copy.mjs",
-    "bench": "node --experimental-strip-types scripts/bench.ts"
+    "bench": "node scripts/bench.ts",
+    "check:contrast": "node scripts/check-contrast.mjs"
   },
   "dependencies": {
     "@astrojs/svelte": "^9.1.6",
@@ -27,6 +28,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@playwright/test": "^1.65.2",
+    "@types/node": "^24.19.4",
     "fake-indexeddb": "^6.2.9",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"

@@ -1,0 +1,76 @@
+/* Design tokens. Light is the default; dark is selected by [data-theme="dark"] on <html>,
+   which the inline theme script sets before first paint. Pairs are checked by
+   scripts/check-contrast.mjs; chart colours follow the validated dataviz reference palette. */
+:root {
+  color-scheme: light;
+  --page: #f9f9f9;
+  --surface: #ffffff;
+  --surface-2: #f2f2f2;
+  --text: #191919;
+  --text-2: #595959;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --hairline: #e0e0e0;
+  --control-border: #858585;
+  --accent: #1b64be;
+  --accent-ink: #ffffff;
+  --focus: #1b64be;
+  --good: #006c10;
+  --bad: #b42318;
+  --warn: #7a4d00;
+  --warn-bg: #fff4dc;
+  --bad-bg: #fdecea;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --div-neg: #dc3c3d;
+  --div-mid: #efefef;
+  --div-pos: #2370cd;
+
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, monospace;
+  --fs-0: 0.8125rem;
+  --fs-1: 0.9375rem;
+  --fs-2: 1.0625rem;
+  --fs-3: 1.375rem;
+  --fs-4: 1.875rem;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 40px;
+  --radius: 6px;
+  --content: 1240px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #0b0b0b;
+  --surface: #191919;
+  --surface-2: #222222;
+  --text: #efefef;
+  --text-2: #a3a3a3;
+  --grid: #303030;
+  --axis: #474747;
+  --hairline: #2e2e2e;
+  --control-border: #7a7a7a;
+  --accent: #6aabf1;
+  --accent-ink: #0b0b0b;
+  --focus: #6aabf1;
+  --good: #53c556;
+  --bad: #ff8a80;
+  --warn: #e8b85a;
+  --warn-bg: #2b2210;
+  --bad-bg: #2e1513;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --div-neg: #eb6263;
+  --div-mid: #383838;
+  --div-pos: #338ced;
+}

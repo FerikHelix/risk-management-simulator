@@ -1,0 +1,15 @@
+---
+// Test-only pages. Built only when RMS_HARNESS=1 (Playwright sets it); the production build has none.
+import Base from '../layouts/Base.astro';
+import KitchenSink from '../components/harness/KitchenSink.svelte';
+import EngineHarness from '../components/harness/EngineHarness.svelte';
+
+export function getStaticPaths() {
+  if (process.env.RMS_HARNESS !== '1') return [];
+  return [{ params: { harness: 'dev-kitchen-sink' } }, { params: { harness: 'dev-engine' } }];
+}
+const { harness } = Astro.params;
+---
+<Base title={`Harness: ${harness}`} description="Test harness" current="none">
+  {harness === 'dev-kitchen-sink' ? <KitchenSink client:load /> : <EngineHarness client:load />}
+</Base>

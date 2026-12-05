@@ -1,0 +1,57 @@
+# One phrase per line, matched case-insensitively as whole words. Lines starting with # are ignored.
+# Hype
+unlock
+unleash
+supercharge
+turbocharge
+skyrocket
+game-changer
+game changer
+revolutionary
+revolutionize
+cutting-edge
+cutting edge
+state-of-the-art
+next-generation
+world-class
+best-in-class
+powerful
+seamless
+seamlessly
+effortless
+effortlessly
+empower
+elevate
+transform your
+take your trading to the next level
+to the next level
+level up
+harness the power
+unlock the power
+the power of
+journey
+# Filler
+dive into
+deep dive
+delve
+in today's fast-paced
+fast-paced world
+navigate the complexities
+it's important to note
+it is important to note
+it's worth noting
+needless to say
+at the end of the day
+in conclusion
+simply put
+robust solution
+leverage your
+comprehensive suite
+a wide range of
+look no further
+whether you're a beginner or
+# Advice voice
+guaranteed
+risk-free
+can't lose
+sure thing

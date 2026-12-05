@@ -156,6 +156,8 @@ Every write goes through `src/lib/storage/` with `migrate(record)`, so the versi
 
 Alternative rejected: `localStorage`. It is synchronous, limited to about 5 MB, and stores strings only. The result summaries and future history would outgrow it.
 
+The one exception is the theme preference. It is mirrored into `localStorage` (`rms-theme`), because the inline pre-paint script must read it synchronously to avoid a light flash, and IndexedDB is async. `prefs` keeps a copy as well.
+
 ### D7. Share links: versioned JSON, deflated, base64url, in the URL fragment
 
 Format: `#s=1.<base64url(deflate-raw(JSON))>`. It uses the browser's built-in `CompressionStream`, so no dependency is needed. Before use, the decoded JSON is validated against a schema; invalid links are rejected as in the spec.

@@ -6,7 +6,7 @@ Three workstreams run in parallel, each planned as an OpenSpec change under `ope
 
 | Change | Owns |
 |---|---|
-| `setup-site-and-engine` (A) | `package.json`, `package-lock.json`, `astro.config.mjs`, `deploy-paths.mjs`, `tsconfig.json`, `svelte.config.js`, `vitest.config.ts`, `playwright.config.ts`, `.github/**`, `README.md`, `CONTRIBUTING.md`, `docs/**`, `scripts/**`, `src/engine/**`, `src/workers/**`, `src/lib/**`, `src/components/ui/**`, `src/layouts/**`, `src/styles/**`, `src/pages/index.astro`, `src/pages/404.astro`, `src/pages/[harness].astro`, `tests/**` except the feature folders below |
+| `setup-site-and-engine` (A) | `package.json`, `package-lock.json`, `astro.config.mjs`, `deploy-paths.mjs`, `deploy-paths.d.mts`, `tsconfig.json`, `svelte.config.js`, `vitest.config.ts`, `playwright.config.ts`, `.github/**`, `README.md`, `CONTRIBUTING.md`, `docs/**`, `scripts/**`, `src/engine/**`, `src/workers/**`, `src/lib/**`, `src/components/ui/**`, `src/layouts/**`, `src/styles/**`, `src/pages/index.astro`, `src/pages/404.astro`, `src/pages/[harness].astro`, `tests/**` except the feature folders below |
 | `add-sizing-comparison` (B) | `src/features/sizing/**`, `src/pages/sizing.astro`, `tests/unit/sizing/**`, `tests/e2e/sizing*` |
 | `add-prop-firm-simulator` (C) | `src/features/prop/**`, `src/pages/prop-firm.astro`, `tests/unit/prop/**`, `tests/e2e/prop*`, and one line per ruleset in `src/engine/rules/registry.ts` |
 
