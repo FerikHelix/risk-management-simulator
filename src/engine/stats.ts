@@ -16,7 +16,8 @@ export function percentile(values: ArrayLike<number>, q: number): number {
 }
 
 /** Percentile bands from a path-major matrix (nPaths rows of nPoints). */
-export function computeBands(matrix: Float32Array, nPaths: number, nPoints: number): Bands {
+/** `onColumn` is called with the number of columns done, so long band jobs can report progress. */
+export function computeBands(matrix: Float32Array, nPaths: number, nPoints: number, onColumn?: (done: number) => void): Bands {
   const bands: Bands = {
     p5: new Float32Array(nPoints),
     p25: new Float32Array(nPoints),
@@ -33,6 +34,7 @@ export function computeBands(matrix: Float32Array, nPaths: number, nPoints: numb
     bands.p50[j] = percentileSorted(col, 0.5);
     bands.p75[j] = percentileSorted(col, 0.75);
     bands.p95[j] = percentileSorted(col, 0.95);
+    onColumn?.(j + 1);
   }
   return bands;
 }

@@ -17,7 +17,7 @@ export function inlineExecutor(size = 1, delayMs: (job: Job) => number = () => 0
         try {
           resolve(job.kind === 'chunk'
             ? simulateRange(job.cfg, job.winRate, job.start, job.end, onPaths)
-            : computeBands(job.matrix, job.nPaths, job.nPoints));
+            : computeBands(job.matrix, job.nPaths, job.nPoints, onPaths));
         } catch (err) {
           reject(err);
         }

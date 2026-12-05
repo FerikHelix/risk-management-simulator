@@ -97,8 +97,15 @@ export function runBatchWith(
 
   const finishUnit = async (unit: Unit) => {
     const nPoints = unit.cfg.days + 1;
-    const bands = await executor.run({ kind: 'bands', matrix: unit.matrix, nPaths: unit.cfg.paths, nPoints }, () => {});
-    doneWork += unit.cfg.paths * 0.05;
+    const id = taskId++;
+    const weight = unit.cfg.paths * 0.05;
+    // progress for bands jobs counts columns done
+    const bands = await executor.run({ kind: 'bands', matrix: unit.matrix, nPaths: unit.cfg.paths, nPoints }, (n) => {
+      inFlight.set(id, (weight * n) / nPoints);
+      report();
+    });
+    inFlight.delete(id);
+    doneWork += weight;
     report();
     unit.result = { config: unit.cfg, paths: unit.paths, bands, durationMs: 0 };
   };

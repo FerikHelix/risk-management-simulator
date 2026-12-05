@@ -122,9 +122,10 @@ test('save survives a reload, and a shared link reproduces the grid in a fresh c
   await expect(page.getByText('Classic, seed 42', { exact: true })).toBeVisible();
   await expect(page.getByLabel('Seed')).toHaveValue('42');
 
-  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  // Read the link from the page: parallel workers share one system clipboard in CI.
+  await page.context().grantPermissions(['clipboard-write']);
   await page.getByRole('button', { name: 'Copy share link' }).click();
-  const link = await page.evaluate(() => navigator.clipboard.readText());
+  const link = await page.getByLabel('Share link').inputValue();
   expect(link).toContain('#s=1.');
   expect(link.length).toBeLessThanOrEqual(2000);
 

@@ -95,6 +95,13 @@ describe('percentile bands', () => {
     const out = simulateRange(config({ paths: 5, days: 250 }), 0.5, 0, 5);
     expect(computeBands(out.equity, 5, 251).p50).toHaveLength(251);
   });
+
+  it('reports each finished column so long band jobs can show progress', () => {
+    const out = simulateRange(config({ paths: 5, days: 20 }), 0.5, 0, 5);
+    const seen: number[] = [];
+    computeBands(out.equity, 5, 21, (n) => seen.push(n));
+    expect(seen).toEqual(Array.from({ length: 21 }, (_, i) => i + 1));
+  });
 });
 
 describe('stress-test variants', () => {
