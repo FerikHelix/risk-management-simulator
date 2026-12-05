@@ -7,5 +7,17 @@ import App from '../features/prop/App.svelte';
   description="Find the evaluation and funded risk per trade with the best expected payout after fees."
   current="prop"
 >
+  <header class="intro">
+    <h1>Prop firm risk optimizer</h1>
+    <p>
+      Simulates the evaluation, the retries and the funded account after it, then finds the evaluation risk and
+      funded risk with the highest expected payout after fees.
+    </p>
+  </header>
   <App client:load />
 </Base>
+
+<style>
+  .intro { margin-bottom: var(--sp-5); }
+  .intro p { color: var(--text-2); }
+</style>

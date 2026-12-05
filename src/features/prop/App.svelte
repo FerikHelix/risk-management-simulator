@@ -1,1 +1,5 @@
-<p>Prop firm simulator is not built yet.</p>
+<script lang="ts">
+  import PropApp from './PropApp.svelte';
+</script>
+
+<PropApp />
