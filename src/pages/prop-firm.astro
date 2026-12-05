@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import App from '../features/prop/App.svelte';
+---
+<Base
+  title="Prop firm risk optimizer | Risk management simulator"
+  description="Find the evaluation and funded risk per trade with the best expected payout after fees."
+  current="prop"
+>
+  <App client:load />
+</Base>

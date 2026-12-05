@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import App from '../features/sizing/App.svelte';
+---
+<Base
+  title="Position sizing comparison | Risk management simulator"
+  description="Compare fixed lot, fixed cash and percent-risk sizing on the same simulated trades."
+  current="sizing"
+>
+  <App client:load />
+</Base>
