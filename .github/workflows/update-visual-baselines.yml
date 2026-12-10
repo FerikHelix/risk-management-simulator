@@ -1,0 +1,48 @@
+name: Update visual baselines
+
+# Regenerates the Playwright screenshot baselines in the CI (ubuntu) environment,
+# where font and canvas rendering match the environment that compares them.
+# Dispatch with mode=update, download the visual-baselines artifact, review the
+# PNG diff, and commit the files under tests/e2e/audit.spec.ts-snapshots/.
+# Dispatch with mode=compare to verify committed baselines without updating them.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: update (regenerate and upload baselines) or compare (verify committed baselines)
+        required: true
+        default: update
+        type: choice
+        options:
+          - update
+          - compare
+
+permissions:
+  contents: read
+
+jobs:
+  baselines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Update visual baselines
+        if: inputs.mode == 'update'
+        run: npx playwright test tests/e2e/audit.spec.ts --update-snapshots
+      - name: Compare visual baselines
+        if: inputs.mode == 'compare'
+        run: npx playwright test tests/e2e/audit.spec.ts
+      - name: Upload visual baselines
+        if: inputs.mode == 'update'
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-baselines
+          path: tests/e2e/audit.spec.ts-snapshots
+          if-no-files-found: error

@@ -17,7 +17,17 @@ export default defineConfig({
     baseURL: remote ?? `http://localhost:${PORT}${BASE}`,
     trace: 'retain-on-failure',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  expect: {
+    toHaveScreenshot: { animations: 'disabled', maxDiffPixelRatio: 0.002 },
+  },
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    {
+      name: 'mobile',
+      use: { ...devices['Desktop Chrome'], viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true },
+      testMatch: /audit\.spec\.ts$/,
+    },
+  ],
   webServer: remote
     ? undefined
     : {

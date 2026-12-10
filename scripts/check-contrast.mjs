@@ -23,7 +23,7 @@ const pairs = [
   ['accent-ink', 'accent', TEXT],
   ['good', 'surface', TEXT], ['bad', 'surface', TEXT], ['warn', 'surface', TEXT],
   ['warn', 'warn-bg', TEXT], ['bad', 'bad-bg', TEXT], ['text', 'warn-bg', TEXT], ['text', 'bad-bg', TEXT],
-  ['series-1', 'surface', UI],
+  ...[1, 2, 3, 4, 5].flatMap((n) => ['surface', 'surface-2'].map((bg) => [`series-${n}`, bg, UI])),
 ];
 
 const lum = (hex) => {
@@ -46,5 +46,5 @@ for (const [name, t] of Object.entries(themes)) {
     }
   }
 }
-console.log(failed ? `${failed} pair(s) below WCAG AA.` : `All ${pairs.length * 2} token pairs meet WCAG AA in both themes.`);
+console.log(failed ? `${failed} pair(s) below WCAG AA.` : `All ${pairs.length * 2} token pairs meet WCAG AA in both themes (series-1 to series-5 checked against surface and surface-2).`);
 process.exitCode = failed ? 1 : 0;

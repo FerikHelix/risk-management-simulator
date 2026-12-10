@@ -38,3 +38,16 @@ npm run lint:copy
 npm run build
 npm run test:e2e
 ```
+
+## Visual baselines
+
+The audit spec (`tests/e2e/audit.spec.ts`) compares screenshots against baselines in `tests/e2e/audit.spec.ts-snapshots/`. Baselines must come from CI, never from a local run: font and canvas rendering differ between a development machine and the ubuntu CI runner, so locally generated PNGs fail or flake there.
+
+To regenerate them after an intentional layout change:
+
+1. Dispatch the **Update visual baselines** workflow (`.github/workflows/update-visual-baselines.yml`) with mode `update`, on the branch you want baselines for.
+2. Download the `visual-baselines` artifact from that run and review the PNG diff.
+3. Commit the PNG files into `tests/e2e/audit.spec.ts-snapshots/`.
+4. Optionally dispatch the same workflow with mode `compare` to verify the committed baselines pass in CI.
+
+Screenshot comparisons only run in CI. Locally, the audit spec still runs its overflow and accessibility checks, and running it locally with `--update-snapshots` writes PNGs that must be deleted, not committed.

@@ -30,14 +30,24 @@
   };
   const contrast = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 
-  /** Diverging fill centred on $0, and whichever of near-black or white text reads better on it. */
+  /**
+   * Diverging fill centred on $0, and whichever of near-black or white text reads better on it.
+   * Mid-luminance fills fail WCAG AA with both inks, so those fills are darkened just enough
+   * for white text to pass rather than shipping unreadable cells.
+   */
   function paint(net: number, maxAbs: number) {
     const t = maxAbs > 0 ? Math.min(1, Math.abs(net) / maxAbs) : 0;
     const end = rgb(net >= 0 ? tokens.pos : tokens.neg);
     const mid = rgb(tokens.mid);
-    const c = mid.map((m, k) => Math.round(m + (end[k] - m) * t));
-    const L = lum(c);
-    const ink = contrast(L, lum([255, 255, 255])) >= contrast(L, lum([17, 17, 17])) ? '#ffffff' : '#111111';
+    let c = mid.map((m, k) => Math.round(m + (end[k] - m) * t));
+    const white = lum([255, 255, 255]);
+    const black = lum([17, 17, 17]);
+    let L = lum(c);
+    let ink = contrast(L, white) >= contrast(L, black) ? '#ffffff' : '#111111';
+    if (Math.max(contrast(L, white), contrast(L, black)) < 4.6) {
+      while (contrast(lum(c), white) < 4.6) c = c.map((v) => Math.round(v * 0.98));
+      ink = '#ffffff';
+    }
     return { bg: `rgb(${c.join(', ')})`, ink };
   }
 
