@@ -27,7 +27,7 @@ Alternative rejected: staying dependency-free by extending the contrast script a
 
 ### D2. Screenshot baselines are generated in CI, never locally
 
-Visual comparisons use Playwright `toHaveScreenshot` with a small pixel tolerance (for antialiasing noise, not to hide layout changes) and animations disabled. Baselines are produced by a manually dispatched CI job that runs the audit spec with `--update-snapshots` and uploads the snapshot directory as an artifact; the maintainer reviews the diff and commits the PNGs. The regular CI job only compares.
+Visual comparisons use Playwright `toHaveScreenshot` with a small pixel tolerance (for antialiasing noise, not to hide layout changes) and animations disabled. Baselines are produced by a CI job that runs the audit spec with `--update-snapshots` and uploads the snapshot directory as an artifact; the maintainer reviews the diff and commits the PNGs. The regular CI job only compares. GitHub only allows dispatching workflows that exist on the default branch, so while this workflow lives only on the change branch, pushes to that branch run the update job instead; manual dispatch (update or compare mode) takes over once the workflow reaches the default branch. The generation environment, artifact flow and review step are unchanged.
 
 Determinism comes from the existing test patterns: forced theme per test, the seeded default scenario, waiting for `body[data-ready]` and for results to finish (Run button back, results visible), and lower path counts in results states where a full run is not needed for layout.
 

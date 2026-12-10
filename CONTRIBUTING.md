@@ -45,7 +45,7 @@ The audit spec (`tests/e2e/audit.spec.ts`) compares screenshots against baseline
 
 To regenerate them after an intentional layout change:
 
-1. Dispatch the **Update visual baselines** workflow (`.github/workflows/update-visual-baselines.yml`) with mode `update`, on the branch you want baselines for.
+1. Let CI generate them with the **Update visual baselines** workflow (`.github/workflows/update-visual-baselines.yml`): pushes to the change branch run it automatically, and once the workflow is on the default branch it can also be dispatched manually with mode `update`.
 2. Download the `visual-baselines` artifact from that run and review the PNG diff.
 3. Commit the PNG files into `tests/e2e/audit.spec.ts-snapshots/`.
 4. Optionally dispatch the same workflow with mode `compare` to verify the committed baselines pass in CI.

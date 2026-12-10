@@ -2,11 +2,16 @@ name: Update visual baselines
 
 # Regenerates the Playwright screenshot baselines in the CI (ubuntu) environment,
 # where font and canvas rendering match the environment that compares them.
-# Dispatch with mode=update, download the visual-baselines artifact, review the
-# PNG diff, and commit the files under tests/e2e/audit.spec.ts-snapshots/.
-# Dispatch with mode=compare to verify committed baselines without updating them.
+# Download the visual-baselines artifact, review the PNG diff, and commit the
+# files under tests/e2e/audit.spec.ts-snapshots/.
+# Dispatch with mode=update to regenerate, or mode=compare to verify committed
+# baselines without updating them. Dispatch requires this workflow on the default
+# branch, so while it lives only on a feature branch, pushes to that branch
+# regenerate the baselines instead (the dispatch inputs do not apply to pushes).
 
 on:
+  push:
+    branches: [add-ui-quality-audit]
   workflow_dispatch:
     inputs:
       mode:
@@ -34,13 +39,13 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Update visual baselines
-        if: inputs.mode == 'update'
+        if: inputs.mode == 'update' || github.event_name == 'push'
         run: npx playwright test tests/e2e/audit.spec.ts --update-snapshots
       - name: Compare visual baselines
         if: inputs.mode == 'compare'
         run: npx playwright test tests/e2e/audit.spec.ts
       - name: Upload visual baselines
-        if: inputs.mode == 'update'
+        if: inputs.mode == 'update' || github.event_name == 'push'
         uses: actions/upload-artifact@v7
         with:
           name: visual-baselines
