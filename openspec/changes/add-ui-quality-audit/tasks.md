@@ -34,13 +34,15 @@
 
 - [x] 4.1 Add a manually dispatched CI job that runs the audit spec with `--update-snapshots` on ubuntu and uploads the snapshot directory as a build artifact. Verify that dispatching it produces PNG baselines for both projects in the artifact, and remove any locally generated snapshot PNGs so they are not committed.
   - GitHub only allows dispatching workflows that exist on the default branch (verified: dispatch on this branch returns 404), so the job also runs on pushes to this branch while the workflow is branch-only; manual dispatch takes over after merge (design D2 updated). Push run 48599119345 passed (20/20) and uploaded `visual-baselines` with all 20 PNGs (desktop and mobile, linux suffixes). Locally generated PNGs were deleted before committing.
-- [ ] 4.2 Commit the CI-generated baselines from 4.1 (download the artifact, place the PNGs under the audit spec's snapshot directory). Verify that a comparison run of the audit spec in CI passes against them with no local snapshot generation.
+- [x] 4.2 Commit the CI-generated baselines from 4.1 (download the artifact, place the PNGs under the audit spec's snapshot directory). Verify that a comparison run of the audit spec in CI passes against them with no local snapshot generation.
+  - Baselines committed as `b360db6` (20 PNGs, downloaded from run 48599877167's artifact). The following push run 48600396010 passed its compare step against the committed baselines in CI (20/20) before regenerating them, with no local snapshot generation.
 - [x] 4.3 Document the baseline workflow in `CONTRIBUTING.md`: how to dispatch the regeneration job, download and commit its artifact, and why locally generated PNGs must not be committed. Verify that the section names the dispatch job and the snapshot directory.
   - Added a "Visual baselines" section to `CONTRIBUTING.md` naming the Update visual baselines workflow, the `visual-baselines` artifact, the compare mode, and `tests/e2e/audit.spec.ts-snapshots/`. Done ahead of task 4.1's dispatch so it ships in the same commit that makes dispatch possible.
 
 ## 5. Integration check
 
-- [ ] 5.1 Run the full verification suite on the preview build with base `/rms-test/`: `npm run check`, `npm test`, `npm run lint:copy`, `npm run check:contrast`, `npm run build`, and `npm run test:e2e` (desktop suite plus the mobile audit project). Verify that every step passes, the copy lint is clean, and no baseline was generated on the local machine.
+- [x] 5.1 Run the full verification suite on the preview build with base `/rms-test/`: `npm run check`, `npm test`, `npm run lint:copy`, `npm run check:contrast`, `npm run build`, and `npm run test:e2e` (desktop suite plus the mobile audit project). Verify that every step passes, the copy lint is clean, and no baseline was generated on the local machine.
+  - Results: astro check 0 errors (88 files); unit tests 149 passed; copy lint clean; contrast check passes (66 pairs); build passes; Playwright 52 passed and 3 production-only skipped on the `/rms-test/` preview build, including the mobile audit project. Snapshot directory still contains only the 20 committed linux baselines — no local PNG generated.
 
 ## Workflow follow-up
 
